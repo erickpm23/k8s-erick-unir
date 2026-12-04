@@ -5,9 +5,9 @@ metadata:
   namespace: mern-todo
   labels:
     app: base-mongo
-  spec:
-    ports:
-      - port: 27017
-        targetPort: 27017
-    selector:
-      app: base-mongo
+spec:
+  ports:
+    - port: 27017
+      targetPort: 27017
+  selector:
+    app: base-mongo

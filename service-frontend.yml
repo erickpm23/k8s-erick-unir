@@ -5,10 +5,10 @@ metadata:
   namespace: mern-todo
   labels:
     app: frontend
-  spec:
-    type: LoadBalancer
-    ports:
-      - port: 5173
-        targetPort: 5173
-    selector:
-      app: frontend
+spec:
+  type: LoadBalancer
+  ports:
+    - port: 5173
+      targetPort: 5173
+  selector:
+    app: frontend

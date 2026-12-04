@@ -5,9 +5,9 @@ metadata:
   namespace: mern-todo
   labels:
     app: backend
-  spec:
-    ports:
-      - port: 5000
-        targetPort: 5000
-    selector:
-      app: backend
+spec:
+  ports:
+    - port: 5000
+      targetPort: 5000
+  selector:
+    app: backend
