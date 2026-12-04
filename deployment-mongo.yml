@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: mongo-deployment
+  namespace: mern-todo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: base-mongo
+  template:
+    metadata:
+      name: mongo-deployment
+      labels:
+        app: base-mongo
+    spec:
+      containers:
+        - name: base-mongo
+          image: mongo:latest
+          ports:
+            - containerPort: 27017
+          env:
+            - name: MONGO_INITDB_DATABASE
+              value: mern_todo
+      #    volumeMounts:
+      #      - name: mongo
+      #        mountPath: /data/db
+      #volumes:
+      #  - name: mongo
+      #    persistentVolumeClaim:
+      #      claimName: mongo-data

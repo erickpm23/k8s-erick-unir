@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+  namespace: mern-todo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      name: backend-deployment
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: erickpm23/mern-backend:v1.0
+          ports:
+            - containerPort: 5000
+          env:
+            - name: MONGO_URI
+              value: mongodb://base-mongo:27017/mern_todo
