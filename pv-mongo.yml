@@ -4,12 +4,15 @@ metadata:
   name: mongo-data-pv
 spec:
   capacity:
-    storage: 5Gi
-  volumeMode: Filesystem
-  accessModes:
-    - ReadWriteMany
+    storage: 1Gi
+  accessModes: [ReadWriteMany]
   persistentVolumeReclaimPolicy: Retain
   storageClassName: ""
+  claimRef:
+    name: mongo-data-pvc
+    namespace: mern-todo
+  mountOptions:
+    - tls
   csi:
     driver: efs.csi.aws.com
     volumeHandle: fs-04a326a7df0e33682
