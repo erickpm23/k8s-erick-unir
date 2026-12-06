@@ -22,10 +22,10 @@ spec:
           env:
             - name: MONGO_INITDB_DATABASE
               value: mern_todo
-      #    volumeMounts:
-      #      - name: mongo
-      #        mountPath: /data/db
-      #volumes:
-      #  - name: mongo
-      #    persistentVolumeClaim:
-      #      claimName: mongo-data
+          volumeMounts:
+            - name: mongo
+              mountPath: /data/db
+      volumes:
+        - name: mongo
+          persistentVolumeClaim:
+            claimName: mongo-data-pvc
