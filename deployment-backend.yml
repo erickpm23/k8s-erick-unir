@@ -20,4 +20,4 @@ spec:
             - containerPort: 5000
           env:
             - name: MONGO_URI
-              value: mongodb://base-mongo:27017/mern_todo
+              value: mongodb://mongo-service:27017/mern_todo
